@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HP Career Map – Skills Flow</title>
+  <style>
+    :root{
+      --bg:#000000;
+      --text:#ffffff;
+      --muted:rgba(255,255,255,.72);
+      --yellow:#FFC300;
+      --blue:#0055FE;
+      --card:rgba(255,255,255,.06);
+      --stroke:rgba(255,255,255,.12);
+      --glowY: 0 0 24px rgba(255,195,0,.25);
+      --glowB: 0 0 24px rgba(0,85,254,.25);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1100px 700px at 20% 5%, rgba(0,85,254,.18), transparent 55%),
+                  radial-gradient(900px 600px at 80% 10%, rgba(255,195,0,.18), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:28px 18px 40px}
+    header{
+      display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;
+      padding:18px 18px 14px;border:1px solid var(--stroke);border-radius:18px;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      box-shadow: var(--glowB), var(--glowY);
+    }
+    .brand{display:flex;flex-direction:column;gap:6px;}
+    .kicker{
+      font-weight:800; letter-spacing:.12em; text-transform:uppercase;
+      color:rgba(255,255,255,.78); font-size:12px;
+    }
+    h1{margin:0;font-size:32px;line-height:1.05;letter-spacing:.02em;text-transform:uppercase;}
+    .desc{margin:0; color:var(--muted); font-size:14px; max-width:760px;}
+    .chiprow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .chip{
+      border:1px solid var(--stroke);
+      background:rgba(255,255,255,.04);
+      padding:8px 10px;border-radius:999px;
+      font-weight:700; font-size:12px; color:rgba(255,255,255,.85);
+      display:flex; gap:8px; align-items:center;
+    }
+    .dot{width:10px;height:10px;border-radius:50%}
+    .dot.y{background:var(--yellow); box-shadow:0 0 14px rgba(255,195,0,.55)}
+    .dot.b{background:var(--blue); box-shadow:0 0 14px rgba(0,85,254,.55)}
+    .panel{
+      margin-top:16px;border:1px solid var(--stroke);border-radius:18px;overflow:hidden;
+      background: rgba(255,255,255,.03);
+    }
+    .panelhead{
+      padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      border-bottom:1px solid var(--stroke);
+      background: linear-gradient(90deg, #000000 0%, #000000 45%, #FFC300 100%);
+    }
+    .panelhead h2{margin:0;font-size:16px;letter-spacing:.03em;text-transform:uppercase}
+    .toggle{display:flex;gap:8px;flex-wrap:wrap;}
+    button{
+      cursor:pointer;border:1px solid var(--stroke);background:rgba(0,0,0,.25);color:rgba(255,255,255,.9);
+      padding:10px 12px;border-radius:12px;font-weight:800;font-size:12px;
+      transition:transform .08s ease, background .18s ease, border-color .18s ease;
+    }
+    button:hover{transform:translateY(-1px); border-color:rgba(255,255,255,.22)}
+    button.active{
+      background:rgba(255,195,0,.16);border-color:rgba(255,195,0,.45);
+      box-shadow:0 0 0 3px rgba(255,195,0,.10);color:#fff;
+    }
+    .timeline{padding:18px 16px 20px;display:grid;grid-template-columns: 1fr;gap:12px;}
+    .step{
+      border:1px solid var(--stroke);
+      background: linear-gradient(90deg, #000000 0%, #000000 45%, #FFC300 100%);
+      border-radius:18px;
+      padding:16px 16px 14px;
+      display:grid;
+      grid-template-columns: 56px 1fr auto;
+      gap:12px;
+      align-items:center;
+    }
+    .badge{
+      width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-weight:900;
+      border:1px solid rgba(255,255,255,.14);
+      background: radial-gradient(36px 36px at 30% 25%, rgba(255,195,0,.18), transparent 55%),
+                  radial-gradient(44px 44px at 70% 75%, rgba(0,85,254,.18), transparent 60%),
+                  rgba(0,0,0,.35);
+      box-shadow: 0 0 0 4px rgba(255,255,255,.02);letter-spacing:.02em;
+    }
+    .title{margin:0;font-size:18px;font-weight:900;letter-spacing:.02em}
+    .sub{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.42}
+    .sub .line{display:block;margin-top:4px}
+    .tag{
+      justify-self:end;padding:8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.25);color:rgba(255,255,255,.86);
+      font-weight:800;font-size:12px;display:flex;gap:8px;align-items:center;white-space:nowrap;
+    }
+    .tag .mini{width:8px;height:8px;border-radius:50%}
+    .tag .mini.y{background:var(--yellow)}
+    .tag .mini.b{background:var(--blue)}
+    .arrow{
+      height:10px;margin:0 0 0 28px;border-left:3px solid rgba(255,255,255,.14);position:relative;
+    }
+    .arrow:after{
+      content:"";position:absolute;left:-7px;bottom:-6px;width:0;height:0;
+      border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid rgba(255,255,255,.14);
+    }
+    .grid2{margin-top:14px;display:grid;gap:12px;grid-template-columns: repeat(2, minmax(0,1fr));}
+    .note{
+      border:1px dashed rgba(255,255,255,.18);border-radius:18px;padding:14px 14px 12px;background:rgba(0,0,0,.22);
+    }
+    .note h3{margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+    .note p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+    footer{
+      margin-top:14px;color:rgba(255,255,255,.55);font-size:12px;
+      display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:0 4px;
+    }
+    @media (min-width: 860px){h1{font-size:38px}}
+    @media (max-width: 640px){
+      .step{
+      border:1px solid var(--stroke);
+      background: linear-gradient(90deg, #000000 0%, #000000 45%, #FFC300 100%);
+      border-radius:18px;
+      padding:16px 16px 14px;
+      display:grid;
+      grid-template-columns: 56px 1fr auto;
+      gap:12px;
+      align-items:center;
+    }
+      .tag{justify-self:start}
+      .grid2{grid-template-columns: 1fr}
+    }
+  
+    .pki-box{
+      align-self:flex-start;
+      max-width:260px;
+      margin:8px 0 6px;
+
+      margin:10px 0 8px;
+      padding:10px 14px;
+      border-radius:14px;
+      text-align:center;
+      font-weight:900;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      background: linear-gradient(90deg, #000000 0%, #000000 45%, #FFC300 100%);
+      color:#ffffff;
+      border:1px solid rgba(255,255,255,.18);
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="kicker">HP / HEY PELO</div>
+        <h1>Career Map – Skills Flow</h1>
+        <p class="desc">
+          <strong>Flow chuẩn:</strong>
+          <span style="color:var(--yellow);font-weight:900">Thử Việc</span> →
+          <span style="color:var(--yellow);font-weight:900">1 Skill</span> →
+          <span style="color:var(--yellow);font-weight:900">2 Skills</span> →
+          <span style="color:var(--yellow);font-weight:900">3 Skills</span> →
+          <span style="color:var(--yellow);font-weight:900">4 Skills (Hybrid)</span> →
+          <span style="color:var(--blue);font-weight:900">Sub‑Leader</span> →
+          <span style="color:var(--blue);font-weight:900">Leader</span> →
+          <span style="color:var(--blue);font-weight:900">Manager</span> →
+          <span style="color:var(--blue);font-weight:900">Senior Manager</span> →
+          <span style="color:var(--blue);font-weight:900">Area Manager</span>
+        </p>
+      </div>
+      </header>
+
+    <section class="panel" aria-label="Career Map Panel">
+      <div class="panelhead">
+        <h2>Visual Ladder · Lộ trình trực quan</h2>
+        <div class="toggle" role="tablist" aria-label="Language toggle">
+          <button class="active" id="btnBoth" aria-pressed="true">VN + EN</button>
+          <button id="btnVN" aria-pressed="false">VN</button>
+          <button id="btnEN" aria-pressed="false">EN</button>
+        </div>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <div class="grid2">
+      <div class="note">
+        <h3>Gợi ý dùng nội bộ</h3>
+        <p>
+          Dùng flow này làm “chuẩn gốc” để gắn KPI, checklist kỹ năng, lộ trình lương, và training plan.
+          (Bạn có thể thêm rule: số giờ, điểm KPI, pass checklist… vào từng bậc.)
+        </p>
+      </div>
+      <div class="note">
+        <h3>How to use</h3>
+        <p>
+          Use this flow as your single source of truth across KPI scoring, skill checklist, pay progression,
+          and training roadmap. (Add promotion rules: hours, KPI score, checklist pass… per step.)
+        </p>
+      </div>
+    </div>
+
+    <footer>
+      <div>HP – Internal UI Mock · Black / Yellow / Blue only</div>
+      <div>Version: Added 4 Skills (Hybrid) + Sub‑Leader (10 steps)</div>
+    </footer>
+  </div>
+
+  <script>
+    const steps = [
+      {
+        n: "01",
+        vn: { title: "THỬ VIỆC", subLines: [
+          "Làm quen quy trình, tiêu chuẩn, văn hoá.",
+          "Hoàn thành 100% onboarding knowleadge."
+        ]},
+        en: { title: "ONBOARDING", subLines: [
+          "Learn SOPs, standards, culture.",
+          "Complete all the test for Onbording Knowledge."
+        ]},
+        tag: { vn: "Nền tảng", en: "Foundation" },
+        dot: "y"
+      },
+      {
+        n: "02",
+        vn: { title: "1 SKILL", subLines: [
+          "Làm độc lập 1 vị trí chính (Cashier / Wrapper / Panini / Cook)."
+        ]},
+        en: { title: "1 SKILL", subLines: [
+          "Independently handle 1 core station (Cashier / Wrapper / Panini / Cook)."
+        ]},
+        tag: { vn: "Kỹ năng", en: "Skill" },
+        dot: "y"
+      },
+      {
+        n: "03",
+        vn: { title: "2 SKILLS", subLines: [
+          "Làm độc lập 2 vị trí chính (Cashier / Wrapper / Panini / Cook).",
+          "Linh hoạt ca, hỗ trợ vận hành."
+        ]},
+        en: { title: "2 SKILLS", subLines: [
+          "Independently handle 2 core station (Cashier / Wrapper / Panini / Cook).",
+          "Flexible shift support."
+        ]},
+        tag: { vn: "Linh hoạt", en: "Flex" },
+        dot: "y"
+      },
+      {
+        n: "04",
+        vn: { title: "3 SKILLS", subLines: [
+          "Làm độc lập 3 vị trí chính (Cashier / Wrapper / Panini / Cook).",
+          "Phối hợp đa vị trí, giữ chuẩn."
+        ]},
+        en: { title: "3 SKILLS", subLines: [
+          "Independently handle 3 core station (Cashier / Wrapper / Panini / Cook).",
+          "Multi-role coordination."
+        ]},
+        tag: { vn: "Giữ chuẩn", en: "Standards" },
+        dot: "y"
+      },
+      {
+        n: "05",
+        vn: { title: "4 SKILLS (HYBRID)", subLines: [
+          "Làm độc lập 4 vị trí chính (Cashier / Wrapper / Panini / Cook).",
+          "Sẵn sàng dẫn ca."
+        ]},
+        en: { title: "4 SKILLS (HYBRID)", subLines: [
+          "Independently handle 4 core station (Cashier / Wrapper / Panini / Cook).",
+          "Ready for shift leadership."
+        ]},
+        tag: { vn: "Sẵn sàng", en: "Ready" },
+        dot: "y"
+      },
+      {
+        n: "06",
+        vn: { title: "SUB‑LEADER", subLines: [
+          "could be FULL‑TIME / PART‑TIME",
+          "Hỗ trợ Leader, giữ KPI.",
+          "Dẫn ca, coaching team. Hỗ trợ quản lý"
+        ]},
+        en: { title: "SUB‑LEADER", subLines: [
+          "could be FULL‑TIME / PART‑TIME",
+          "Assist leader, protect KPI.",
+          "Lead shifts, coach team. Assisting MANAGER"
+        ]},
+        tag: { vn: "Role", en: "Role" },
+        dot: "b"
+      },
+      {
+        n: "07",
+        vn: { title: "LEADER (FULL‑TIME)", subLines: [
+          "Dẫn ca, coaching team. Hỗ trợ quản lý",
+          "Dẫn ca, giữ KPI, xử lý sự cố, coaching."
+        ]},
+        en: { title: "LEADER (FULL‑TIME)", subLines: [
+          "Lead shifts, coach team. Assisting MANAGER",
+          "Lead shifts, protect KPI, handle incidents, coach crew."
+        ]},
+        tag: { vn: "Role", en: "Role" },
+        dot: "b"
+      },
+      {
+        n: "08",
+        vn: { title: "MANAGER", subLines: [
+          "Quản lý vận hành, nhân sự, chất lượng, doanh thu."
+        ]},
+        en: { title: "MANAGER", subLines: [
+          "Own operations, people, quality, and sales performance."
+        ]},
+        tag: { vn: "Role", en: "Role" },
+        dot: "b"
+      },
+      {
+        n: "09",
+        vn: { title: "SENIOR MANAGER", subLines: [
+          "Tối ưu hệ thống, training, kiểm soát rủi ro."
+        ]},
+        en: { title: "SENIOR MANAGER", subLines: [
+          "Optimize systems, training, and risk control."
+        ]},
+        tag: { vn: "Role", en: "Role" },
+        dot: "b"
+      },
+      {
+        n: "10",
+        vn: { title: "AREA MANAGER", subLines: [
+          "Quản lý nhiều cửa hàng, mục tiêu vùng, scaling."
+        ]},
+        en: { title: "AREA MANAGER", subLines: [
+          "Multi-store ownership, regional targets, scaling."
+        ]},
+        tag: { vn: "Role", en: "Role" },
+        dot: "b"
+      }
+    ];
+
+    const timeline = document.getElementById("timeline");
+    const btnBoth = document.getElementById("btnBoth");
+    const btnVN = document.getElementById("btnVN");
+    const btnEN = document.getElementById("btnEN");
+    let mode = "both";
+
+    function setActive(btn){
+      [btnBoth, btnVN, btnEN].forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed","false"); });
+      btn.classList.add("active");
+      btn.setAttribute("aria-pressed","true");
+    }
+
+    function linesToHTML(lines){
+      return lines.map(t => `<span class="line">${t}</span>`).join("");
+    }
+
+    function render(){
+      timeline.innerHTML = "";
+      steps.forEach((s, idx) => {
+        const step = document.createElement("div");
+        step.className = "step";
+
+        const badge = document.createElement("div");
+        badge.className = "badge";
+        badge.textContent = s.n;
+
+        const content = document.createElement("div");
+        const title = document.createElement("p"); title.className = "title";
+        const pki = document.createElement("div");
+        pki.className = "pki-box";
+        pki.textContent = "WITH KPI ABOVE ⇪";
+        const sub = document.createElement("p"); sub.className = "sub";
+
+        if(mode === "vn"){
+          title.textContent = s.vn.title;
+          sub.innerHTML = linesToHTML(s.vn.subLines);
+        }else if(mode === "en"){
+          title.textContent = s.en.title;
+          sub.innerHTML = linesToHTML(s.en.subLines);
+        }else{
+          title.innerHTML = `${s.vn.title} <span style="color:rgba(255,255,255,.45);font-weight:900">/</span> <span style="color:rgba(255,255,255,.92)">${s.en.title}</span>`;
+          sub.innerHTML =
+            `<span style="color:rgba(255,255,255,.86)">${linesToHTML(s.vn.subLines)}</span>` +
+            `<span class="line" style="margin-top:8px;color:rgba(255,255,255,.50);font-weight:900;letter-spacing:.06em;text-transform:uppercase">—</span>` +
+            `<span style="color:rgba(255,255,255,.62)">${linesToHTML(s.en.subLines)}</span>`;
+        }
+
+        content.appendChild(title);
+        if (["06","07","08","09","10"].includes(s.n)) {
+          content.appendChild(pki);
+        }
+        content.appendChild(sub);
+
+        const tag = document.createElement("div");
+        tag.className = "tag";
+        tag.innerHTML = `<span class="mini ${s.dot}"></span>${mode==="en" ? s.tag.en : mode==="vn" ? s.tag.vn : (s.tag.vn + " / " + s.tag.en)}`;
+
+        step.appendChild(badge);
+        step.appendChild(content);
+        step.appendChild(tag);
+        timeline.appendChild(step);
+
+        if(idx !== steps.length - 1){
+          const arrow = document.createElement("div");
+          arrow.className = "arrow";
+          timeline.appendChild(arrow);
+        }
+      });
+    }
+
+    btnBoth.addEventListener("click", () => { mode="both"; setActive(btnBoth); render(); });
+    btnVN.addEventListener("click", () => { mode="vn"; setActive(btnVN); render(); });
+    btnEN.addEventListener("click", () => { mode="en"; setActive(btnEN); render(); });
+
+    render();
+  </script>
+</body>
+</html>
